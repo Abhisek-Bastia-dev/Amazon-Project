@@ -82,6 +82,12 @@ products.forEach((product)=>{
       quantity:1
     });
   }
+  let cartQuantity = 0;
+  cart.forEach((item) => {//cart is an array of objects we loop through it and access the quantity with in cart. 
+    cartQuantity += item.quantity;
+  })// add cartQuantity+quantity, increase the quantity and show this to html page.
+  document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
+  console.log(cartQuantity);
 console.log(cart);
   });
  });
