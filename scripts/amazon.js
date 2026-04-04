@@ -45,7 +45,8 @@ products.forEach((product)=>{
           </div>
 
           <button class="js-add-to-cart-button
-            add-to-cart-button button-primary" data-testid="add-to-cart-button">
+          js-add-to-cart
+            add-to-cart-button button-primary" data-testid="add-to-cart-button" data-product-id="${product.id}">
             Add to Cart
           </button>
         </div>`;
@@ -53,5 +54,36 @@ products.forEach((product)=>{
 });
 
  document.querySelector('.js-product-grid').innerHTML = productsHTML;//take products and put it in whole dive large container css will fix layout to equal sub-container .
+
+ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+  button.addEventListener('click',() => {
+    const productId = button.dataset.productId;
+
+    let matchingItem ;//undefined
+    cart.forEach((item) => {
+       // STEP 1: Find item
+      if(productId === item.productId){//check id === productName
+        matchingItem = item; //assign
+      };
+    });
+    //if you add that push in foreach
+    //When cart = [] (empty):
+    //loop doesn't execute
+    //  your push() never runs
+    //  cart stays empty
+    //  console shows nothing
+
+    // STEP 2: Decide
+       if(matchingItem){
+        matchingItem.quantity+=1;//if present before increase quantity
+      }else{
+    cart.push({
+      productId:productId,
+      quantity:1
+    });
+  }
+console.log(cart);
+  });
+ });
 
  
