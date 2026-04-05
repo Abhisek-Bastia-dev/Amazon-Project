@@ -656,5 +656,141 @@ const products = [
       "apparel",
       "mens"
     ]
-  }
+  },
+  {
+  id: "lap-001",
+  image: "images/products/asus-rog.jpg",
+  name: "ASUS ROG Strix G16 Gaming Laptop",
+  rating: {
+    stars: 4.5,
+    count: 2100
+  },
+  priceCents: 149999,
+  keywords: [
+    "gaming",
+    "laptop",
+    "electronics"
+  ]
+},
+  {
+  id: "cpu-001",
+  image: "images/products/intel-i7.jpg",
+  name: "Intel Core i7-13700K Processor",
+  rating: {
+    stars: 4.5,
+    count: 1800
+  },
+  priceCents: 42000,
+  keywords: [
+    "cpu",
+    "processor",
+    "intel"
+  ]
+},
+{
+  id: "gpu-001",
+  image: "images/products/rtx-4060.jpg",
+  name: "NVIDIA GeForce RTX 4060 Graphics Card",
+  rating: {
+    stars: 4.5,
+    count: 1500
+  },
+  priceCents: 35000,
+  keywords: [
+    "gpu",
+    "graphics",
+    "gaming"
+  ]
+},
+{
+  id: "ram-001",
+  image: "images/products/corsair-ram.jpg",
+  name: "Corsair Vengeance 16GB DDR5 RAM",
+  rating: {
+    stars: 4.5,
+    count: 1200
+  },
+  priceCents: 6000,
+  keywords: [
+    "ram",
+    "memory",
+    "ddr5"
+  ]
+},
+{
+  id: "ssd-001",
+  image: "images/products/samsung-ssd.jpg",
+  name: "Samsung 1TB NVMe SSD",
+  rating: {
+    stars: 4,
+    count: 2500
+  },
+  priceCents: 8000,
+  keywords: [
+    "ssd",
+    "storage",
+    "nvme"
+  ]
+},
+{
+  id: "lap-002",
+  image: "images/products/lenovo-loq.jpg",
+  name: "Lenovo LOQ Gaming Laptop",
+  rating: {
+    stars: 4.5,
+    count: 980
+  },
+  priceCents: 79999,
+  keywords: [
+    "gaming",
+    "laptop",
+    "lenovo"
+  ]
+},
+{
+  id: "lap-003",
+  image: "images/products/hp-victus.jpg",
+  name: "HP Victus Gaming Laptop",
+  rating: {
+    stars: 4,
+    count: 1200
+  },
+  priceCents: 74999,
+  keywords: [
+    "gaming",
+    "laptop",
+    "hp"
+  ]
+},
+{
+  id: "lap-004",
+  image: "images/products/asus-tuf.jpg",
+  name: "ASUS TUF Gaming Laptop",
+  rating: {
+    stars: 4.5,
+    count: 2000
+  },
+  priceCents: 85999,
+  keywords: [
+    "gaming",
+    "laptop",
+    "asus"
+  ]
+},
+{
+  id: "lap-005",
+  image: "images/products/macbook-air.jpg",
+  name: "Apple MacBook Air M2",
+  rating: {
+    stars: 4.5,
+    count: 3200
+  },
+  priceCents: 114900,
+  keywords: [
+    "laptop",
+    "apple",
+    "ultrabook"
+  ]
+}
+
 ];

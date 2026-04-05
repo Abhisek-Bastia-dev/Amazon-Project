@@ -10,7 +10,7 @@ products.forEach((product)=>{
           </div>
 
           <div class="product-rating-container">
-            <img class="product-rating-stars" src="images/ratings/rating-${product.rating.stars * 10}.png">
+            <img class="product-rating-stars" src="images/ratings/rating-${Math.round(product.rating.stars * 10)}.png">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
@@ -40,9 +40,8 @@ products.forEach((product)=>{
           <div class="product-spacer"></div>
 
             <div class="js-added-to-cart-message added-to-cart-message" data-testid="added-to-cart-message">
-            <img src="images/icons/checkmark.png">
-            Added
-          </div>
+            <img src="images/icons/checkmark.png">            Added
+            </div>
 
           <button class="js-add-to-cart-button
           js-add-to-cart
