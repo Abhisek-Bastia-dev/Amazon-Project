@@ -16,7 +16,7 @@ products.forEach((product) => {
 })
 if(!matchingProduct){return};
 
-cartSummaryHTML +=`<div class="cart-item-container">
+cartSummaryHTML +=`<div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
             </div>
@@ -96,10 +96,12 @@ cartSummaryHTML +=`<div class="cart-item-container">
 document.querySelector('.js-order-summary').innerHTML=cartSummaryHTML;
 
 document.querySelectorAll('.js-delete-link').forEach((link) => {
-  const {productId} = link.dataset;
   link.addEventListener('click',() => {
-removeFromCart(productId);
-console.log(cart);
+    const {productId} = link.dataset;
+    removeFromCart(productId);
+
+   const container = document.querySelector(`.js-cart-item-container-${productId}`);
+    container.remove();
   })
   
 });
