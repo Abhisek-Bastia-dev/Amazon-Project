@@ -1,3 +1,4 @@
+import {cart} from '../data/cart.js';
 let productsHTML =``;
 products.forEach((product)=>{
  productsHTML += `<div class="js-product-container product-container" data-product-id="54e0eccd-8f36-462b-b68a-8182611d9add" data-testid="product-container-54e0eccd-8f36-462b-b68a-8182611d9add">
