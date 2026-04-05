@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js';
+import {cart, addToCart} from '../data/cart.js';
 import { products } from '../data/products.js';
 let productsHTML =``;
 products.forEach((product)=>{
@@ -109,38 +109,10 @@ For example:
 */
 const addedMessageTimeouts = {};
 
- document.querySelectorAll('.js-add-to-cart').forEach((button) => {
-  button.addEventListener('click',() => {
-    const {productId} = button.dataset;
-
-    let matchingItem ;//undefined
-    cart.forEach((item) => {
-       // STEP 1: Find item
-      if(productId === item.productId){//check id === productName
-        matchingItem = item; //assign
-      };
-    });
-    //if you add that push in foreach
-    //When cart = [] (empty):
-    //loop doesn't execute
-    //  your push() never runs
-    //  cart stays empty
-    //  console shows nothing
-
-    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-    const quantity = Number(quantitySelector.value);
-    // STEP 2: Decide
-       if(matchingItem){
-        matchingItem.quantity+= quantity;//if present before increase quantity
-      }else{
-    cart.push({
-      productId,
-      quantity
-    });
-  }
-  let cartQuantity = 0;
-  cart.forEach((item) => {//cart is an array of objects we loop through it and access the quantity with in cart. 
-    cartQuantity += item.quantity;
+function updateCartQuantity(productId){
+    let cartQuantity = 0;
+  cart.forEach((cartItem) => {//cart is an array of objects we loop through it and access the quantity with in cart. 
+    cartQuantity += cartItem.quantity;
   })// add cartQuantity+quantity, increase the quantity and show this to html page.
   document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
  
@@ -163,6 +135,13 @@ const addedMessageTimeouts = {};
       // Save the timeoutId for this product
       // so we can stop it later if we need to.
       addedMessageTimeouts[productId] = timeoutId;//add value to object
+}
+
+ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+  button.addEventListener('click',() => {
+    const {productId} = button.dataset;
+    addToCart(productId);
+    updateCartQuantity(productId);
   });
  });
 
