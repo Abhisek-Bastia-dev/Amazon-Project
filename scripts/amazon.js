@@ -21,7 +21,7 @@ products.forEach((product)=>{
           </div>
 
           <div class="product-quantity-container">
-            <select class="js-quantity-selector" data-testid="quantity-selector">
+            <select class="js-quantity-selector-${product.id}" data-testid="quantity-selector">
               <option selected="" value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -52,7 +52,8 @@ products.forEach((product)=>{
         </div>`;
 
 });
-
+    //<select class="js-quantity-selector-${product.id}" here all product have own select so we add id to it to know which item is selected
+    
  document.querySelector('.js-product-grid').innerHTML = productsHTML;//take products and put it in whole dive large container css will fix layout to equal sub-container .
 
  document.querySelectorAll('.js-add-to-cart').forEach((button) => {
@@ -73,13 +74,15 @@ products.forEach((product)=>{
     //  cart stays empty
     //  console shows nothing
 
+    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
+    const quantity = Number(quantitySelector.value);
     // STEP 2: Decide
        if(matchingItem){
-        matchingItem.quantity+=1;//if present before increase quantity
+        matchingItem.quantity+= quantity;//if present before increase quantity
       }else{
     cart.push({
       productId:productId,
-      quantity:1
+      quantity:quantity
     });
   }
   let cartQuantity = 0;
