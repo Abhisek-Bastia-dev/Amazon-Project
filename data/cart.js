@@ -1,4 +1,4 @@
-export let cart=[
+export let cart= JSON.parse(localStorage.getItem('cart'))||[
   {
     productId:'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
     quantity:1
@@ -22,7 +22,6 @@ export function addToCart(productId){
     //  your push() never runs
     //  cart stays empty
     //  console shows nothing
-
     const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
     const quantity = Number(quantitySelector.value);
     // STEP 2: Decide
@@ -34,7 +33,15 @@ export function addToCart(productId){
       quantity
     });
   }
+  saveToStorage();
 }
+
+
+function saveToStorage() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+
 export function removeFromCart(productId){
   const newCart = [];
   cart.forEach((cartItem) => {
@@ -43,4 +50,8 @@ export function removeFromCart(productId){
     }
   });
   cart = newCart;
+//re-assign but reference used
+  saveToStorage();
+  //Replaces the old value with the new value,Old data is gone, New data replaces it.
 };
+
