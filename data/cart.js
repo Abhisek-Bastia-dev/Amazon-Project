@@ -1,12 +1,4 @@
-export let cart= JSON.parse(localStorage.getItem('cart'))||[
-  {
-    productId:'lap-001',
-    quantity:1
-  },{
-    productId:'cpu-001',
-    quantity:2
-  }
-];
+export let cart= JSON.parse(localStorage.getItem('cart'))||[];
 
 export function addToCart(productId){
     let matchingItem ;//undefined
@@ -64,3 +56,15 @@ export function removeFromCart(productId){
   //Replaces the old value with the new value,Old data is gone, New data replaces it.
 };
 
+export function updateQuantity(productId,newQuantity){
+  let matchingItem ;
+
+  cart.forEach((cartItem) => {
+    if(cartItem.productId === productId){
+      matchingItem=cartItem;
+    }
+  });
+  if(!matchingItem){return};
+  matchingItem.quantity = newQuantity;
+  saveToStorage();
+}

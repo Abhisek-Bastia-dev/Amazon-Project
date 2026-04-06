@@ -1,4 +1,4 @@
-import { cart, removeFromCart, calculateCartQuantity } from '../data/cart.js';
+import { cart, removeFromCart, calculateCartQuantity, updateQuantity } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -16,7 +16,7 @@ products.forEach((product) => {
 })
 if(!matchingProduct){return};
 
-cartSummaryHTML +=`<div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
+cartSummaryHTML +=`<div class="js-cart-item-container cart-item-container js-cart-item-container-${matchingProduct.id}">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
             </div>
@@ -34,11 +34,12 @@ cartSummaryHTML +=`<div class="cart-item-container js-cart-item-container-${matc
                 </div>
                 <div class="product-quantity">
                   <span>
-                    Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+                    Quantity: <span class="quantity-label js-quantity-label-${productId} js-quantity-label">${cartItem.quantity}</span>
                   </span>
-                  <span class="update-quantity-link link-primary">
+                  <span class="update-quantity-link link-primary js-update-quantity-link" data-product-id="${matchingProduct.id}">
                     Update
                   </span>
+                  <input class ="quantity-input-box js-quantity-input-${productId} js-quantity-input" data-product-id="${matchingProduct.id}"><span class="save-quantity-link link-primary js-save-quantity-link" data-product-id="${matchingProduct.id}">Save</span>
                   <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
                     Delete
                   </span>
@@ -101,7 +102,7 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     removeFromCart(productId);
 
    const container = document.querySelector(`.js-cart-item-container-${productId}`);
-    container.remove();
+    container.remove();//remove that div 
     updateCartQuantity();
   });
   
@@ -115,4 +116,84 @@ let cartQuantity = calculateCartQuantity();
 document.querySelector('.js-return-to-home-link').innerHTML = `${cartQuantity} items`;
 };
 
+document.querySelectorAll('.js-update-quantity-link').forEach((link) => {
+  link.addEventListener('click',()=> {
+  const {productId} = link.dataset;
+  // link.innerHTML=``
+  const container = document.querySelector(
+        `.js-cart-item-container-${productId}`//means one product in unique id holding a class includes id , take control over that div, inside that add the class down there.
+     );
+      container.classList.add('is-editing-quantity');//parent + child class combo style
+  });
+});
 
+document.querySelectorAll('.js-save-quantity-link').forEach((link) => {
+  link.addEventListener('click',() => {
+    const {productId} = link.dataset;
+
+    // Here's an example of a feature we can add: validation.
+      // Note: we need to move the quantity-related code up
+      // because if the new quantity is not valid, we should
+      // return early and NOT run the rest of the code. This
+      // technique is called an "early return".
+
+        const inputElem = document.querySelector(`.js-quantity-input-${productId}`);
+
+    const newQuantity = Number(inputElem.value);
+
+     const container = document.querySelector(`.js-cart-item-container-${productId}`);
+    container.classList.remove('is-editing-quantity');
+    //force to user use update again
+
+    if ((newQuantity < 0 || newQuantity >= 1000)||!newQuantity) {
+        alert('Quantity must be at least 0 and less than 1000');
+        return;
+      }
+    updateQuantity(productId,newQuantity);
+
+
+    const quantityLabelElem = document.querySelector(`.js-quantity-label-${productId}`);
+    quantityLabelElem.innerHTML=newQuantity;
+    updateCartQuantity();
+  });
+});
+
+//below code is keydown logic code
+document.querySelectorAll('.js-quantity-input').forEach((input) => {
+
+  input.addEventListener('keydown', (event) => {
+
+    if (event.key === 'Enter') {
+
+      // 1. Get productId directly from input
+      const productId = input.dataset.productId;
+
+      // 2. Get user input value
+      const newQuantity = Number(input.value);
+
+      // 3. Validation
+      if (isNaN(newQuantity) || newQuantity < 1 || newQuantity > 1000) {
+        alert('Enter valid quantity (1 - 1000)');
+        return;
+      }
+
+      // 4. Update cart data
+      updateQuantity(productId, newQuantity);
+
+      // 5. Find this product container
+      const container = input.closest('.js-cart-item-container');
+
+      // 6. Update quantity text in UI
+      const quantityLabel = container.querySelector('.js-quantity-label');
+      quantityLabel.innerHTML = newQuantity;
+
+      // 7. Exit editing mode (hide input, show normal UI)
+      container.classList.remove('is-editing-quantity');
+
+      // 8. Update cart count in header
+      updateCartQuantity();
+    }
+
+  });
+
+});

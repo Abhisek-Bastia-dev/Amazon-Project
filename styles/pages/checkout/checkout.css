@@ -209,3 +209,27 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+
+.quantity-input-box {
+  width: 30px;
+  display: none;
+}
+
+.save-quantity-link {
+  display: none;
+}
+/*Select .quantity-input that is INSIDE .is-editing-quantity*/
+.is-editing-quantity .quantity-input-box {
+  display: initial;
+}
+
+.is-editing-quantity .save-quantity-link {
+  display: initial;
+}
+
+.is-editing-quantity .quantity-label {
+  display: none;
+}
+.is-editing-quantity .update-quantity-link {
+  display: none;
+}
