@@ -1,4 +1,4 @@
-import {cart, addToCart} from '../data/cart.js';
+import {cart, addToCart, calculateCartQuantity} from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -110,13 +110,14 @@ For example:
 (2 and 5 are ids that are returned when we call setTimeout).
 */
 const addedMessageTimeouts = {};
+updateCartQuantity();
 
 function updateCartQuantity(productId){
-    let cartQuantity = 0;
-  cart.forEach((cartItem) => {//cart is an array of objects we loop through it and access the quantity with in cart. 
-    cartQuantity += cartItem.quantity;
-  })// add cartQuantity+quantity, increase the quantity and show this to html page.
+    let cartQuantity = calculateCartQuantity(); 
+    //show this to html page.
   document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
+
+  if (!productId) return; // 🔥 IMPORTANT to prevent error when id not passed.
  
   const addToCartMessage = document.querySelector(`.js-added-to-cart-${productId}`);
 

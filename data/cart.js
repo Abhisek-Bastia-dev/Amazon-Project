@@ -41,6 +41,15 @@ function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
+export function calculateCartQuantity(){
+let cartQuantity = 0;
+cart.forEach((cartItem) => {//cart is an array of objects we loop through it and access the quantity with in cart. 
+// add cartQuantity+quantity, increase the quantity.
+  cartQuantity += cartItem.quantity;
+});
+return cartQuantity;
+};
+
 
 export function removeFromCart(productId){
   const newCart = [];
