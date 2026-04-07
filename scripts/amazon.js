@@ -117,7 +117,6 @@ function updateCartQuantity(productId){
     //show this to html page.
   document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
 
-  if (!productId) return; // 🔥 IMPORTANT to prevent error when id not passed.
  
   const addToCartMessage = document.querySelector(`.js-added-to-cart-${productId}`);
 
