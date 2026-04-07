@@ -1,3 +1,15 @@
+export function getProduct(productId){
+  let matchingProduct;
+  products.forEach((product) => {
+   if(product.id === productId){//loop through products get one product check if The id in cart is same as in product object.
+    matchingProduct = product;//find matching product. 
+  } 
+  //if no product matches skip that
+  });
+  return matchingProduct;
+}
+
+
 export const products = [
   {
   id: "lap-001",

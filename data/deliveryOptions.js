@@ -10,4 +10,16 @@ priceCents: 0
   id: '3',
   deliveryDays:1,
   priceCents:999
-}]
+}];
+
+export function getDeliveryOption(deliveryOptionId){
+  let deliveryOption;
+  
+  deliveryOptions.forEach((option) => {
+    if(option.id === deliveryOptionId){
+      deliveryOption = option;
+    }
+  });
+
+  return deliveryOption || deliveryOptions[0]; //to be safe if we don't find value then it return deliveryOptions[0]
+}
