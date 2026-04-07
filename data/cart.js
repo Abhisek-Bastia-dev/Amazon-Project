@@ -13,17 +13,12 @@ export let cart= JSON.parse(localStorage.getItem('cart'))||[{
 export function addToCart(productId){
     let matchingItem ;//undefined
     cart.forEach((cartItem) => {
-       // STEP 1: Find item
+       // STEP 1: Find item /matching Item
       if(productId === cartItem.productId){//check id === productName
         matchingItem = cartItem; //assign
       };
     });
-    //if you add that push in foreach
-    //When cart = [] (empty):
-    //loop doesn't execute
-    //  your push() never runs
-    //  cart stays empty
-    //  console shows nothing
+   
     const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
     const quantity = Number(quantitySelector.value);
     // STEP 2: Decide
