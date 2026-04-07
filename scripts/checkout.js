@@ -5,6 +5,9 @@ import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions} from '../data/deliveryOptions.js'
 
+function renderOrderSummery(){
+
+
 let cartSummaryHTML='';
 let matchingProduct;
 
@@ -108,12 +111,7 @@ html += `<div class="delivery-option js-delivery-option" data-product-id="${matc
 return html;
 };
 
-document.querySelectorAll('.js-delivery-option').forEach((element) => {
-element.addEventListener('click',() => {
-const {productId,deliveryOptionId} = element.dataset;
-updateDeliveryOption(productId,deliveryOptionId);
-});
-});
+
 
 document.querySelectorAll('.js-delete-link').forEach((link) => {
   link.addEventListener('click',() => {
@@ -216,3 +214,15 @@ document.querySelectorAll('.js-quantity-input').forEach((input) => {
   });
 
 });
+
+document.querySelectorAll('.js-delivery-option').forEach((element) => {
+element.addEventListener('click',() => {
+const {productId,deliveryOptionId} = element.dataset;
+updateDeliveryOption(productId,deliveryOptionId);
+renderOrderSummery();
+});
+});
+
+};
+
+renderOrderSummery();
