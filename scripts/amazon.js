@@ -109,9 +109,8 @@ For example:
 }
 (2 and 5 are ids that are returned when we call setTimeout).
 */
-const addedMessageTimeouts = {};
-updateCartQuantity();
 
+/*
 function updateCartQuantity(productId){
     let cartQuantity = calculateCartQuantity(); 
     //show this to html page.
@@ -137,6 +136,33 @@ function updateCartQuantity(productId){
       // Save the timeoutId for this product
       // so we can stop it later if we need to.
       addedMessageTimeouts[productId] = timeoutId;//add value to object
+}
+*/
+
+const addedMessageTimeouts = {};
+updateCartQuantity();
+
+function updateCartQuantity(productId){
+  let cartQuantity = calculateCartQuantity(); 
+  document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+  // 🚨 Only run this if productId is provided
+  if (productId) {
+    const addToCartMessage = document.querySelector(`.js-added-to-cart-${productId}`);
+
+    addToCartMessage.classList.add('add-message-icon-visible');
+
+    const previousTimeoutId = addedMessageTimeouts[productId];
+    if (previousTimeoutId) {
+      clearTimeout(previousTimeoutId);
+    }
+
+    const timeoutId = setTimeout(() => {
+      addToCartMessage.classList.remove('add-message-icon-visible');
+    }, 2000);
+
+    addedMessageTimeouts[productId] = timeoutId;
+  }
 }
 
  document.querySelectorAll('.js-add-to-cart').forEach((button) => {

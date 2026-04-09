@@ -1,3 +1,6 @@
-export function formatCurrency(priceCents){
-return (Math.round(priceCents)/100).toFixed(2);
+export function formatCurrency(priceCents) {
+  // Ensure it's an integer (safety)
+  const cents = Math.round(priceCents);
+
+  return (cents / 100).toFixed(2);
 }
