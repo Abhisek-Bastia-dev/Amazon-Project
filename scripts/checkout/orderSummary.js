@@ -41,7 +41,7 @@ cartSummaryHTML +=`<div class="js-cart-item-container cart-item-container js-car
                 <div class="product-price">
                   ${(formatCurrency(matchingProduct.priceCents))}
                 </div>
-                <div class="product-quantity">
+                <div class="product-quantity js-product-quantity-${matchingProduct.id}">
                   <span>
                     Quantity: <span class="quantity-label js-quantity-label-${productId} js-quantity-label">${cartItem.quantity}</span>
                   </span>
@@ -49,7 +49,7 @@ cartSummaryHTML +=`<div class="js-cart-item-container cart-item-container js-car
                     Update
                   </span>
                   <input class ="quantity-input-box js-quantity-input-${productId} js-quantity-input" data-product-id="${matchingProduct.id}"><span class="save-quantity-link link-primary js-save-quantity-link" data-product-id="${matchingProduct.id}">Save</span>
-                  <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
+                  <span class="js-delete-link-${matchingProduct.id} delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
                     Delete
                   </span>
                 </div>
