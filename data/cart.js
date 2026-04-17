@@ -1,8 +1,9 @@
-export let cart= JSON.parse(localStorage.getItem('cart'))||[];
+export let cart;
+
+loadFromStorage();
 
 
-
-export function addToCart(productId){
+export function addToCart(productId,quantity){
     let matchingItem ;//undefined
     cart.forEach((cartItem) => {
        // STEP 1: Find item /matching Item
@@ -11,8 +12,8 @@ export function addToCart(productId){
       };
     });
    
-    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-    const quantity = Number(quantitySelector.value);
+    //removing get quantity ui
+    
     // STEP 2: Decide
        if(matchingItem){
         matchingItem.quantity+= quantity;//if present before increase quantity
@@ -25,6 +26,11 @@ export function addToCart(productId){
   }
   saveToStorage();
 }
+
+export function loadFromStorage(){
+   cart= JSON.parse(localStorage.getItem('cart'))||[];
+
+};
 
 
 function saveToStorage() {
