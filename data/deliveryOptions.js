@@ -47,3 +47,14 @@ export function calculateDeliveryDate(deliveryOption) {
   }
   return deliveryDate.format('dddd, MMMM D');
 }
+
+export function validDeliveryOption(deliveryOptionId){
+  let found = false;
+
+  deliveryOptions.forEach((option) => {
+    if (deliveryOptionId === option.id){
+      found = true;
+    }
+  });
+  return found;
+};

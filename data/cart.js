@@ -1,3 +1,4 @@
+import {validDeliveryOption} from './deliveryOptions.js';
 export let cart;
 
 loadFromStorage();
@@ -81,7 +82,12 @@ export function updateDeliveryOption(productId,deliveryOptionId){
         matchingItem = cartItem; //assign
       };
     });
-
+       if (!matchingItem) {
+    return;
+  }//logic is if no product id then matching item not assigned then return
+  if(!validDeliveryOption(deliveryOptionId)){
+    return;
+  }
     matchingItem.deliveryOptionId = deliveryOptionId;
     saveToStorage();
 }
