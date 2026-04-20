@@ -29,7 +29,11 @@ export function addToCart(productId,quantity){
 }
 
 export function loadFromStorage(){
-   cart= JSON.parse(localStorage.getItem('cart'))||[];
+   cart= JSON.parse(localStorage.getItem('cart'))||[{
+      productId:'lap-001',
+      quantity:1,
+      deliveryOptionId:'2'
+    }];
 
 };
 
