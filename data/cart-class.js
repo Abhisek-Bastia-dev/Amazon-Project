@@ -4,12 +4,12 @@ import {validDeliveryOption} from './deliveryOptions.js';
 class Cart{
 
   cartItems;
-  localStorageKey;
+  #localStorageKey;
 
   constructor(localStorageKey){
-    this.localStorageKey = localStorageKey;
+    this.#localStorageKey = localStorageKey;
 
-    this.loadFromStorage();
+    this.#loadFromStorage();
   };
 
   addToCart(productId,quantity){
@@ -33,8 +33,8 @@ class Cart{
      this.saveToStorage();
   }
 
- loadFromStorage(){
-   this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey))||[{
+ #loadFromStorage(){
+   this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey))||[{
       productId:'lap-001',
       quantity:1,
       deliveryOptionId:'2'
@@ -43,7 +43,7 @@ class Cart{
   }
 
   saveToStorage() {
-  localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
+  localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
   }
 
   calculateCartQuantity(){
