@@ -39,7 +39,7 @@ products.forEach((product)=>{
             </select>
           </div>
 
-          
+          ${product.extraInfoHTML()}
 
           <div class="product-spacer"></div>
 
