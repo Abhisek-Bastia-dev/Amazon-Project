@@ -806,3 +806,47 @@ export const products = [
   }
   return new Product(productDetails);
 });
+
+
+/* 
+
+//Build in class
+const date = new Date();
+console.log(date);
+
+console.log(date.toLocaleTimeString());
+console.log(this);//undefined
+const object2 = {
+a : 2,
+//b : this.a Undefined
+method(){
+  let b = this.a;
+  console.log(b);
+}
+};
+
+object2.method();
+
+function logThis(){
+  console.log(this);
+}
+
+logThis();
+logThis.call('hello');//one extra parameter
+const object3 = {
+  a: 2,
+  method() {
+    const fun = () => {
+      console.log("arrow fun:", this);
+    };
+
+    fun();
+
+    [].forEach(() => {
+      console.log("forEach:", this);
+    });
+  },
+};
+
+object3.method();
+*/
