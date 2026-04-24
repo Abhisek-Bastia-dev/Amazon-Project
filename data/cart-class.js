@@ -1,4 +1,4 @@
-import { addToCart } from './cart.js';
+
 import {validDeliveryOption} from './deliveryOptions.js';
 
 class Cart{
@@ -99,13 +99,8 @@ class Cart{
 }
 
 
-const cart = new Cart('cart-oop');
+export const cart = new Cart('cart');
 const businessCart = new Cart('cart-business');
 
 businessCart.addToCart('cpu-001');
 //check instance of class
-
-console.log(businessCart instanceof Cart);
-
-console.log(cart);
-console.log(businessCart);

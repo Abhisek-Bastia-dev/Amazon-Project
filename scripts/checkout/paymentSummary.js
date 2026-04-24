@@ -1,4 +1,4 @@
-import {cart, calculateCartQuantity} from '../../data/cart.js '
+import {cart} from '../../data/cart-class.js';
 import { getProduct } from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
 import {getDeliveryOption} from '../../data/deliveryOptions.js';
@@ -7,7 +7,7 @@ import {getDeliveryOption} from '../../data/deliveryOptions.js';
 export function renderPaymentSummary(){
   let productPriceCents = 0;//Accumulator pattern 0+ 1st item + 2nd item as loop goes
   let shippingPriceCents = 0;
- cart.forEach( cartItem => {
+ cart.cartItems.forEach( cartItem => {
   const product = getProduct(cartItem.productId);//match the cartItem product id to products id if it matches give me that product
   productPriceCents += product.priceCents * cartItem.quantity;//price * quantity = total item price like item() 
   const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);  
@@ -23,7 +23,7 @@ shippingPriceCents += deliveryOption.priceCents ;
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (${calculateCartQuantity()}):</div>
+            <div>Items (${cart.calculateCartQuantity()}):</div>
             <div class="payment-summary-money">$${formatCurrency(productPriceCents)}</div>
           </div>
 

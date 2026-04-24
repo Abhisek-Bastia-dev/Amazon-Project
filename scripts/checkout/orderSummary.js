@@ -1,4 +1,4 @@
-import { cart, removeFromCart, updateQuantity, updateDeliveryOption } from '../../data/cart.js';
+import {cart} from '../../data/cart-class.js';
 import {getProduct} from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../../data/deliveryOptions.js';
@@ -13,7 +13,7 @@ export function renderOrderSummery(){
 let cartSummaryHTML='';
 
 
-cart.forEach((cartItem) => {
+cart.cartItems.forEach((cartItem) => {
 const {productId} = cartItem;//loop through get object having id extract that
 const matchingProduct =  getProduct(productId);
 
@@ -100,7 +100,7 @@ return html;
 document.querySelectorAll('.js-delete-link').forEach((link) => {
   link.addEventListener('click',() => {
     const {productId} = link.dataset;
-    removeFromCart(productId);
+    cart.removeFromCart(productId);
     renderOrderSummery();
     renderPaymentSummary();
   //  const container = document.querySelector(`.js-cart-item-container-${productId}`);
@@ -148,7 +148,7 @@ document.querySelectorAll('.js-save-quantity-link').forEach((link) => {
         alert('Quantity must be at least 0 and less than 1000');
         return;
       }
-    updateQuantity(productId,newQuantity);
+    cart.updateQuantity(productId,newQuantity);
 
     renderPaymentSummary();
     renderOrderSummery();
@@ -178,7 +178,7 @@ document.querySelectorAll('.js-quantity-input').forEach((input) => {
       }
 
       // 4. Update cart data
-      updateQuantity(productId, newQuantity);
+      cart.updateQuantity(productId, newQuantity);
 
       renderPaymentSummary();
       renderOrderSummery();
@@ -202,7 +202,7 @@ document.querySelectorAll('.js-quantity-input').forEach((input) => {
 document.querySelectorAll('.js-delivery-option').forEach((element) => {
 element.addEventListener('click',() => {
 const {productId,deliveryOptionId} = element.dataset;
-updateDeliveryOption(productId,deliveryOptionId);
+cart.updateDeliveryOption(productId,deliveryOptionId);
 renderOrderSummery();
 renderPaymentSummary();
 });

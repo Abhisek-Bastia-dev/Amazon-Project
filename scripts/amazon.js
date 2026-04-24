@@ -1,10 +1,10 @@
-import {cart, addToCart, calculateCartQuantity} from '../data/cart.js';
+import {cart} from '../data/cart-class.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 
 let productsHTML =``;
 products.forEach((product)=>{
- productsHTML += `<div class="js-product-container product-container" data-product-id="54e0eccd-8f36-462b-b68a-8182611d9add" data-testid="product-container-54e0eccd-8f36-462b-b68a-8182611d9add">
+ productsHTML += `<div class="js-product-container product-container" data-product-id="${product.id}" data-testid="product-container-${product.id}">
           <div class="product-image-container">
             <img class="js-product-image product-image" src="${product.image}" data-testid="product-image">
           </div>
@@ -143,7 +143,7 @@ const addedMessageTimeouts = {};
 updateCartQuantity();
 
 function updateCartQuantity(productId){
-  let cartQuantity = calculateCartQuantity(); 
+  let cartQuantity = cart.calculateCartQuantity(); 
   document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 
   // 🚨 Only run this if productId is provided
@@ -170,7 +170,7 @@ function updateCartQuantity(productId){
     const {productId} = button.dataset;
     const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
     const quantity = Number(quantitySelector.value);
-    addToCart(productId,quantity);
+    cart.addToCart(productId,quantity);
     updateCartQuantity(productId);
   });
  });
