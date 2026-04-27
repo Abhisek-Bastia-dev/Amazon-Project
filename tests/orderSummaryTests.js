@@ -1,10 +1,18 @@
 import { renderOrderSummery } from '../scripts/checkout/orderSummary.js';
 import { cart } from '../data/cart-class.js';
+import { loadProducts } from '../data/products.js';
 
 describe('test suit: renderOrderSummary', () => {
 
-  const productId1 = 'lap-001';
-  const productId2 = 'cpu-001';
+  // ✅ Updated product IDs (from API)
+  const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
+  const productId2 = '15b6fc6f-327a-4ec4-896f-486349e85a3d';
+
+  beforeAll((done) => {
+    loadProducts(() => {
+      done();
+    });
+  });
 
   beforeEach(() => {
     document.querySelector('.js-test-container').innerHTML = `
@@ -36,17 +44,19 @@ describe('test suit: renderOrderSummary', () => {
     expect(document.querySelector(`.js-product-quantity-${productId2}`).innerText)
       .toContain('Quantity: 2');
 
+    // ✅ Updated names
     expect(document.querySelector(`.js-product-name-${productId1}`).innerText)
-      .toEqual('ASUS ROG Strix G16 Gaming Laptop');
+      .toEqual('Black and Gray Athletic Cotton Socks - 6 Pairs');
 
     expect(document.querySelector(`.js-product-name-${productId2}`).innerText)
-      .toEqual('Intel Core i7-13700K Processor');
+      .toEqual('Intermediate Size Basketball');
 
+    // ✅ Updated prices
     expect(document.querySelector(`.js-product-price-${productId1}`).innerText)
-      .toEqual('$1499.99');
+      .toEqual('$10.90');
 
     expect(document.querySelector(`.js-product-price-${productId2}`).innerText)
-      .toEqual('$420.00');
+      .toEqual('$20.95');
   });
 
   it('removes a product', () => {
@@ -62,10 +72,15 @@ describe('test suit: renderOrderSummary', () => {
 
 
 
-
 describe('test suit: removeFromCart', () => {
 
-  const productId1 = 'lap-001';
+  const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
+
+  beforeAll((done) => {
+    loadProducts(() => {
+      done();
+    });
+  });
 
   beforeEach(() => {
     spyOn(localStorage, 'setItem');
@@ -100,10 +115,15 @@ describe('test suit: removeFromCart', () => {
 
 
 
-
 describe('test suit: update Delivery Option', () => {
 
-  const productId1 = 'lap-001';
+  const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
+
+  beforeAll((done) => {
+    loadProducts(() => {
+      done();
+    });
+  });
 
   beforeEach(() => {
     spyOn(localStorage, 'setItem');
@@ -156,5 +176,4 @@ describe('test suit: update Delivery Option', () => {
     expect(cart.cartItems[0].deliveryOptionId).toEqual('1');
     expect(localStorage.setItem).toHaveBeenCalledTimes(0);
   });
-
 });

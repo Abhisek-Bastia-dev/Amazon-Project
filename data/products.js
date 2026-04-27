@@ -67,7 +67,31 @@ export class Appliances extends Product{
   }
 
 };
-  
+ 
+
+export let products = [];
+
+export function loadProducts(fun1){
+    const xhr = new XMLHttpRequest();
+    xhr.addEventListener('load',() => {
+      products = JSON.parse(xhr.response).map((productDetails) => {
+    if(productDetails.type === "clothing"){
+      return new Clothing(productDetails);
+    }
+    else if(productDetails.type === "appliance"){
+      return new Appliances(productDetails);
+    }
+    return new Product(productDetails);
+     });
+     console.log(products);
+     fun1();
+    });
+    xhr.open('GET','https://supersimplebackend.dev/products');
+    xhr.send();
+}
+
+
+/*
 export const products = [
   {
   id: "lap-001",
@@ -837,8 +861,6 @@ export const products = [
   return new Product(productDetails);
 });
 
-
-/* 
 
 //Build in class
 const date = new Date();
