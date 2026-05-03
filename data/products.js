@@ -88,10 +88,12 @@ products = productsData.map((productDetails) => {
 });
 return promise;
 }
-
+/*
 loadProductsFetch().then(() => {
   console.log('Fetch loaded');
 })
+*/
+
 /*
 export function loadProducts(fun1){
     const xhr = new XMLHttpRequest();

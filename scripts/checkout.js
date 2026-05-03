@@ -7,6 +7,47 @@ import { renderCheckoutHeader } from './checkout/checkoutHeader.js';
 import {loadProductsFetch} from '../data/products.js';
 import { loadCart } from '../data/cart-class.js'
 
+async function loadPage(){
+  await loadProductsFetch();
+
+  const values = await new Promise((resolve) => {
+    loadCart(() => {
+      resolve();
+    });
+  });
+
+  renderOrderSummery();
+  renderPaymentSummary();
+  renderCheckoutHeader();
+  console.log('page loaded');
+}
+loadPage();
+
+/*
+//async
+async function loadPage(){
+  console.log('page loaded');
+  return 'value1';
+}
+loadPage().then((value1) => {console.log(value1)});
+*/
+
+
+/*
+//alternate
+function loadPageTwo(){
+  return new Promise((resolve) => {
+    console.log('loaded page');
+    resolve('pass value2');
+  }).then((value2) => {
+    console.log(value2);
+  });
+}
+loadPageTwo();
+*/
+
+
+/*
 Promise.all([
   loadProductsFetch(),
   new Promise((resolve) => {
@@ -21,6 +62,7 @@ Promise.all([
   renderCheckoutHeader();
   console.log('2nd step');
 })
+*/
 
 
 /*
