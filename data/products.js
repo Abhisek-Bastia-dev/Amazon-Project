@@ -83,7 +83,7 @@ export function loadProducts(fun1){
     }
     return new Product(productDetails);
      });
-     console.log(products);
+     console.log('products loaded');
      fun1();
     });
     xhr.open('GET','https://supersimplebackend.dev/products');
