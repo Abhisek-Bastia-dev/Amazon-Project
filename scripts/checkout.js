@@ -8,14 +8,21 @@ import {loadProductsFetch} from '../data/products.js';
 import { loadCart } from '../data/cart-class.js'
 
 async function loadPage(){
-  await loadProductsFetch();
+  try{
+    //throw 'error';
+    await loadProductsFetch();
 
-  const values = await new Promise((resolve) => {
+  const values = await new Promise((resolve, reject) => {
+    //throw 'error3';
     loadCart(() => {
+      //reject('error4')
       resolve();
     });
   });
-
+  }catch(error){
+    console.log('Unexpected error. Please try again later.');
+  }
+  
   renderOrderSummery();
   renderPaymentSummary();
   renderCheckoutHeader();

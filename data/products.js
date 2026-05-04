@@ -85,6 +85,9 @@ products = productsData.map((productDetails) => {
     return new Product(productDetails);
      });
      console.log('products loaded');
+})
+.catch((error) => {
+    console.log('Unexpected Error. Please Try again later.')
 });
 return promise;
 }
@@ -107,12 +110,19 @@ export function loadProducts(fun1){
     }
     return new Product(productDetails);
      });
-     console.log('products loaded');
+     console.log('products loaded callback');
      fun1();
     });
+
+    xhr.addEventListener('error',(error) => {
+      console.log('Unexpected Error. Please try again later');
+    })
+
     xhr.open('GET','https://supersimplebackend.dev/products');
     xhr.send();
 }
+
+loadProducts(()=>{return 0});
 */
 
 /*
