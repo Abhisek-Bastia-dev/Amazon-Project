@@ -96,16 +96,31 @@ class Cart{
     this.saveToStorage();
   }
 
+  // Extra feature: make the cart empty after creating an order.
+
+  resetCart(){
+    this.cartItems = [];
+    this.saveToStorage();
+  }
+
 }
 
 
 export const cart = new Cart('cart');
-const businessCart = new Cart('cart-business');
+//const businessCart = new Cart('cart-business');
 
-businessCart.addToCart('cpu-001');
+//businessCart.addToCart('cpu-001');
 //check instance of class
 
+
 //load cart from backend 
+export async function loadCartFetch(){
+  const response = await fetch('https://supersimplebackend.dev/cart');
+  const text = await response.text();
+  console.log(text);
+  return text;
+}
+
 export function loadCart(fun){
 const xhr = new XMLHttpRequest();
 
@@ -117,3 +132,4 @@ xhr.addEventListener('load',() => {
 xhr.open('GET','https://supersimplebackend.dev/cart');
 xhr.send();
 }
+

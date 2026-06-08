@@ -7,7 +7,32 @@ loadProductsFetch().then(() => {
 
 function renderProductsGrid(){
   let productsHTML =``;
-  products.forEach((product)=>{
+
+  const url = new URL(window.location.href);
+  const search = url.searchParams.get('search');
+
+  let filteredProducts = products;
+
+   // If a search exists in the URL parameters,
+  // filter the products that match the search.
+
+  if (search){
+    filteredProducts = filteredProducts.filter((product) => {
+
+      let matchingKeyword = false;
+
+      product.keywords.forEach((keyword) => {
+          //it loops through keywords of product and checks search equal to keywords if it false then check search equals to name of product but this time it in lowercase.
+        if(keyword.toLowerCase() === search.toLowerCase()){
+          matchingKeyword = true;
+        }
+      });
+      return matchingKeyword || product.name.toLowerCase().includes(search.toLocaleLowerCase());
+    })
+  }
+
+
+  filteredProducts.forEach((product)=>{
   productsHTML += `<div class="js-product-container product-container" data-product-id="${product.id}" data-testid="product-container-${product.id}">
             <div class="product-image-container">
               <img class="js-product-image product-image" src="${product.image}" data-testid="product-image">
@@ -178,5 +203,22 @@ function renderProductsGrid(){
       updateCartQuantity(productId);
     });
   });
+
+  document.querySelector('.js-search-button')
+    .addEventListener('click', () => {
+      const search = document.querySelector('.js-search-bar').value;
+      window.location.href = `amazon.html?search=${search}`;
+    });
+
+
+    document.querySelector('.js-search-bar')
+    .addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+      const search = document.querySelector('.js-search-bar').value;
+      window.location.href = `amazon.html?search=${search}`;
+    }
+  });
+
+    
 }
  

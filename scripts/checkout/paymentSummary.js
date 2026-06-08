@@ -71,6 +71,7 @@ document.querySelector('.js-place-order').addEventListener('click', async () => 
 
  const order = await response.json();
  addOrder(order);
+ cart.resetCart();
  window.location.href = 'orders.html';
   }catch(error){
     console.log('Unexpected error.Try again later');

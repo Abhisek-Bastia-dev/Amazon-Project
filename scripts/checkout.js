@@ -5,20 +5,28 @@ import { renderCheckoutHeader } from './checkout/checkoutHeader.js';
 //import '../data/car.js'
 //import '../data/backend-practice.js';
 import {loadProductsFetch} from '../data/products.js';
-import { loadCart } from '../data/cart-class.js'
+//import { loadCartFetch } from '../data/cart-class.js'
 
 async function loadPage(){
   try{
     //throw 'error';
-    await loadProductsFetch();
+     await loadProductsFetch();
 
-  const values = await new Promise((resolve, reject) => {
+     //await loadCartFetch();
+    
+      //await Promise.all([
+       // loadProductsFetch(),
+        //loadCartFetch()
+      //]);
+
+  /*new Promise((resolve, reject) => {
     //throw 'error3';
     loadCart(() => {
       //reject('error4')
       resolve();
     });
-  });
+  });*/
+
   }catch(error){
     console.log('Unexpected error. Please try again later.');
   }
@@ -29,6 +37,8 @@ async function loadPage(){
   console.log('page loaded');
 }
 loadPage();
+
+
 
 /*
 //async
